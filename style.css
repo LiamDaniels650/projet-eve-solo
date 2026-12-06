@@ -4,6 +4,7 @@
   box-sizing: border-box;
   -webkit-user-select: none;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html, body {
@@ -13,7 +14,7 @@ html, body {
   background-color: #02040a;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: #e2e8f0;
-  touch-action: none; /* Empêche Safari de faire défiler la page */
+  touch-action: none;
 }
 
 canvas {
@@ -22,12 +23,17 @@ canvas {
   height: 100%;
 }
 
+.hidden {
+  display: none !important;
+}
+
+/* Haut Gauche */
 #hud-top {
   position: fixed;
-  top: max(16px, env(safe-area-inset-top));
-  left: 16px;
-  padding: 10px 14px;
-  background: rgba(8, 15, 30, 0.72);
+  top: max(14px, env(safe-area-inset-top));
+  left: 14px;
+  padding: 8px 12px;
+  background: rgba(8, 15, 30, 0.78);
   border-left: 3px solid #38bdf8;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -39,32 +45,170 @@ canvas {
   align-items: center;
   gap: 8px;
   font-weight: 700;
-  letter-spacing: 1px;
-  font-size: 15px;
-}
-
-.sec-status {
-  color: #38bdf8;
+  letter-spacing: 0.8px;
   font-size: 14px;
 }
 
-.system-sub {
-  font-size: 11px;
-  color: #94a3b8;
-  margin-top: 3px;
+.sec-status { color: #38bdf8; }
+.system-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+
+/* Bouton Radar */
+#btn-radar {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  padding: 10px 14px;
+  background: rgba(8, 15, 30, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #38bdf8;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+  border-radius: 6px;
 }
 
-#hud-hint {
+/* Panneau Radar */
+#radar-panel {
   position: fixed;
-  bottom: max(18px, env(safe-area-inset-bottom));
+  top: calc(max(14px, env(safe-area-inset-top)) + 44px);
+  right: 14px;
+  width: 220px;
+  max-height: 42vh;
+  overflow-y: auto;
+  background: rgba(8, 15, 30, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 6px;
+  padding: 8px;
+  touch-action: pan-y;
+}
+
+.panel-title {
+  font-size: 10px;
+  color: #94a3b8;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.radar-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 6px;
+  font-size: 12px;
+  border-radius: 4px;
+  margin-bottom: 3px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.radar-item.selected {
+  background: rgba(56, 189, 248, 0.25);
+  border-left: 2px solid #38bdf8;
+}
+
+.radar-dist { color: #94a3b8; font-size: 11px; }
+
+/* Carte Cible */
+#target-card {
+  position: fixed;
+  top: calc(max(14px, env(safe-area-inset-top)) + 58px);
+  left: 14px;
+  width: 190px;
+  padding: 10px;
+  background: rgba(8, 15, 30, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.target-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+#target-dist { color: #38bdf8; font-size: 12px; }
+#target-type { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+
+#lock-bar-wrap {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+#lock-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: #f59e0b;
+}
+
+#lock-status {
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #94a3b8;
+}
+
+#lock-status.locking { color: #f59e0b; }
+#lock-status.locked { color: #ef4444; }
+
+/* Bas : Contrôles du vaisseau */
+#hud-bottom {
+  position: fixed;
+  bottom: max(14px, env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
-  padding: 6px 12px;
-  background: rgba(8, 15, 30, 0.65);
+  width: min(94vw, 420px);
+  background: rgba(8, 15, 30, 0.85);
   border: 1px solid rgba(56, 189, 248, 0.3);
-  border-radius: 20px;
+  border-radius: 10px;
+  padding: 10px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#ship-status {
+  display: flex;
+  justify-content: space-between;
   font-size: 12px;
-  color: #cbd5e1;
-  pointer-events: none;
-  white-space: nowrap;
+  font-weight: 600;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+#order-label { color: #38bdf8; }
+#speed-label { color: #e2e8f0; }
+
+.action-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.act-btn {
+  padding: 11px 4px;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(15, 23, 42, 0.9);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.act-btn:active { background: rgba(56, 189, 248, 0.35); }
+.act-btn.active {
+  background: rgba(56, 189, 248, 0.3);
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+.act-btn:disabled { opacity: 0.35; }
+.act-btn.danger {
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #fca5a5;
 }
