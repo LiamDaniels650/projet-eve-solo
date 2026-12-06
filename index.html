@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Projet Space Opera</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chargement de Three.js sans installation -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Interface tactique (HUD) par-dessus la 3D -->
+  <div id="hud-top">
+    <div class="system-info">
+      <span class="sec-status">1.0</span>
+      <span class="system-name">AURELIA PRIME</span>
+    </div>
+    <div class="system-sub">Secteur Central • Prototype v0.1</div>
+  </div>
+
+  <div id="hud-hint">
+    1 doigt : tourner • 2 doigts : zoomer
+  </div>
+
+  <!-- Lancement du moteur 3D -->
+  <script type="module" src="./src/render/main.js"></script>
+</body>
+</html>
