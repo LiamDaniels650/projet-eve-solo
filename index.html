@@ -8,7 +8,6 @@
   <title>Projet Space Opera</title>
   <link rel="stylesheet" href="style.css">
 
-  <!-- Chargement de Three.js sans installation -->
   <script type="importmap">
     {
       "imports": {
@@ -19,20 +18,51 @@
   </script>
 </head>
 <body>
-  <!-- Interface tactique (HUD) par-dessus la 3D -->
+  <!-- Haut gauche : Infos système -->
   <div id="hud-top">
     <div class="system-info">
       <span class="sec-status">1.0</span>
       <span class="system-name">AURELIA PRIME</span>
     </div>
-    <div class="system-sub">Secteur Central • Prototype v0.1</div>
+    <div class="system-sub">Secteur Central • Prototype v0.2</div>
   </div>
 
-  <div id="hud-hint">
-    1 doigt : tourner • 2 doigts : zoomer
+  <!-- Haut droite : Bouton Radar (Overview) -->
+  <button id="btn-radar" class="hud-toggle">RADAR</button>
+
+  <!-- Panneau Radar déroulant -->
+  <div id="radar-panel" class="hidden">
+    <div class="panel-title">OBJETS À PORTÉE</div>
+    <div id="radar-list"></div>
   </div>
 
-  <!-- Lancement du moteur 3D -->
+  <!-- Carte de la cible sélectionnée -->
+  <div id="target-card" class="hidden">
+    <div class="target-header">
+      <span id="target-name">CIBLE</span>
+      <span id="target-dist">0 km</span>
+    </div>
+    <div id="target-type">Type</div>
+    <div id="lock-bar-wrap" class="hidden">
+      <div id="lock-bar-fill"></div>
+    </div>
+    <div id="lock-status">NON VERROUILLÉ</div>
+  </div>
+
+  <!-- Bas : Vitesse et boutons d'ordres -->
+  <div id="hud-bottom">
+    <div id="ship-status">
+      <span id="order-label">EN ATTENTE</span>
+      <span id="speed-label">0 m/s</span>
+    </div>
+    <div class="action-bar">
+      <button id="btn-approach" class="act-btn" disabled>Approcher</button>
+      <button id="btn-orbit" class="act-btn" disabled>Orbiter</button>
+      <button id="btn-lock" class="act-btn" disabled>Verrouiller</button>
+      <button id="btn-stop" class="act-btn danger">Stop</button>
+    </div>
+  </div>
+
   <script type="module" src="./src/render/main.js"></script>
 </body>
 </html>
